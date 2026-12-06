@@ -255,6 +255,7 @@ h1.hero-t{font-size:24px;line-height:1.42;margin:0 0 12px;color:var(--plum);font
 .tl-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
 .tl-item:last-child{border-bottom:0}
 .tl-item .ti{width:30px;height:30px;border-radius:50%;background:var(--peach-1);display:grid;place-items:center;font-size:14px;flex:0 0 auto;margin-top:1px}
+.tl-item .ti svg{width:15px;height:15px;display:block}
 .tl-item.mint .ti{background:var(--mint-1)}
 .tl-item.lav .ti{background:var(--lav-1)}
 .tl-item.rose .ti{background:var(--rose-1)}
@@ -724,7 +725,7 @@ var VACC_PRESETS = {
 };
 
 var TYPE = {
-  walk:  {em:'🐾', cls:'',     n:'산책'},
+  walk:  {em:pawSVG('#E98750'), cls:'', n:'산책'},
   meal:  {em:'🍚', cls:'mint', n:'사료'},
   water: {em:'💧', cls:'mint', n:'물'},
   poop:  {em:'💩', cls:'lav',  n:'배변'},
