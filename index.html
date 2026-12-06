@@ -203,6 +203,9 @@ h1.hero-t{font-size:24px;line-height:1.42;margin:0 0 12px;color:var(--plum);font
 .stats4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .stat{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:18px;padding:11px 12px;display:flex;align-items:center;gap:10px}
 .stat .si{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--peach-1);flex:0 0 auto;font-size:16px}
+.stat .si svg{width:18px;height:18px;display:block}
+.quick button .qi svg{width:22px;height:22px;display:block}
+.nav button .i svg{width:21px;height:21px;display:block;margin:0 auto}
 .stat:nth-child(2) .si{background:var(--mint-1)}
 .stat:nth-child(3) .si{background:var(--lav-1)}
 .stat:nth-child(4) .si{background:var(--rose-1)}
@@ -683,7 +686,7 @@ h1.hero-t{font-size:24px;line-height:1.42;margin:0 0 12px;color:var(--plum);font
 </div>
 
 <nav class="nav">
-  <button type="button" data-tab="home" class="on"><span class="i">🐾</span>오늘</button>
+  <button type="button" data-tab="home" class="on"><span class="i" id="navPaw"></span>오늘</button>
   <button type="button" data-tab="log"><span class="i">📖</span>기록</button>
   <button type="button" data-tab="vacc"><span class="i">💉</span>접종</button>
   <button type="button" data-tab="card"><span class="i">🖼</span>카드</button>
@@ -1009,7 +1012,7 @@ function renderToday(){
   var s = dayStats(p.id, key);
   el('todayLabel').textContent = fmtKr(today);
   var items = [
-    {em:'🐾', n:'산책', v:(s.walkMin ? s.walkMin + '분' : '—'), sub:(s.walkCnt ? s.walkCnt + '회' : '아직')},
+    {em:pawSVG('#E98750'), n:'산책', v:(s.walkMin ? s.walkMin + '분' : '—'), sub:(s.walkCnt ? s.walkCnt + '회' : '아직')},
     {em:'🍚', n:'사료', v:(s.mealCnt ? s.mealCnt + '회' : '—'), sub:(s.mealG ? s.mealG + 'g' : '아직')},
     {em:'💧', n:'물', v:(s.water ? s.water + 'ml' : '—'), sub:(s.water ? '마심' : '아직')},
     {em:'💩', n:'배변', v:(s.pee + s.poo ? (s.pee + s.poo) + '회' : '—'), sub:'소변 ' + s.pee + ' · 대변 ' + s.poo},
@@ -1025,7 +1028,7 @@ function renderQuick(){
   var p = pet(); if(!p) return;
   var running = S.walk && S.walk.petId === p.id;
   var grid = [
-    {a:'walk', em:'🐾', t:running ? '산책 끝내기' : '산책 시작', cls:'walk' + (running ? ' running' : '')},
+    {a:'walk', em:pawSVG(running ? '#C1503A' : '#E98750'), t:running ? '산책 끝내기' : '산책 시작', cls:'walk' + (running ? ' running' : '')},
     {a:'meal', em:'🍚', t:'사료'},
     {a:'water', em:'💧', t:'물'},
     {a:'poop', em:'💩', t:'배변'},
@@ -1083,7 +1086,7 @@ function renderLog(){
   el('logNext').disabled = diffDays(d, today) <= 0;
   var s = dayStats(p.id, logDate);
   var items = [
-    {em:'🐾', n:'산책', v:(s.walkMin ? s.walkMin + '분' : '—'), sub:(s.walkCnt ? s.walkCnt + '회' : '아직')},
+    {em:pawSVG('#E98750'), n:'산책', v:(s.walkMin ? s.walkMin + '분' : '—'), sub:(s.walkCnt ? s.walkCnt + '회' : '아직')},
     {em:'🍚', n:'사료', v:(s.mealCnt ? s.mealCnt + '회' : '—'), sub:(s.mealG ? s.mealG + 'g' : '아직')},
     {em:'💧', n:'물', v:(s.water ? s.water + 'ml' : '—'), sub:'마심'},
     {em:'💩', n:'배변', v:(s.pee + s.poo ? (s.pee + s.poo) + '회' : '—'), sub:'소변 ' + s.pee + ' · 대변 ' + s.poo}
@@ -1807,6 +1810,8 @@ function sheetAddPet(){
 /* ── 초기 ── */
 function init(){
   load();
+  var np = el('navPaw');
+  if(np) np.innerHTML = pawSVG('currentColor');
 
   /* 탭 */
   Array.prototype.forEach.call(document.querySelectorAll('.nav button'), function(b){
