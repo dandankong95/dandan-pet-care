@@ -352,7 +352,7 @@ h1.hero-t{font-size:24px;line-height:1.42;margin:0 0 12px;color:var(--plum);font
 
 /* ── 하단탭 ── */
 .nav{
-  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:520px;bottom:0;z-index:40;
   height:calc(var(--nav-h) + env(safe-area-inset-bottom));
   padding-bottom:env(safe-area-inset-bottom);
   display:grid;grid-template-columns:repeat(5,1fr);
