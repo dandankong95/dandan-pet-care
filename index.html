@@ -1048,10 +1048,7 @@ function renderVaccAlert(){
   var p = pet(); if(!p) return;
   var list = sortedVacc(p.id);
   var card = el('vaccAlertCard');
-  var alerts = list.filter(function(v){
-    var st = vaccStatus(v.next);
-    return st.d !== null && st.d <= 14;
-  });
+  var alerts = list.filter(function(v){ return !!v.next; });
   if(!alerts.length){ card.classList.add('hide'); return; }
   card.classList.remove('hide');
   el('vaccAlert').innerHTML = alerts.slice(0,3).map(function(v){
