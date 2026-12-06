@@ -966,7 +966,7 @@ function renderHero(){
   var big, label;
   if(a.together){
     big = 'D+' + num(a.together);
-    label = '함께한 날';
+    label = p.adopt ? '함께한 날' : '태어난 지';
   }else{
 
     big = a.ageShort || '';
@@ -1270,6 +1270,7 @@ function makeCard(hide){
   }
 
   var p = cd.p, a = cd.a, s = cd.s, nv = cd.nv;
+  var dayLabel = p.adopt ? '함께한 날' : '태어난 지';
 
   /* 브랜드 */
   ctx.save();
@@ -1312,7 +1313,7 @@ function makeCard(hide){
     ctx.fillText('D+' + num(a.together || 0), W/2, 598);
     ctx.fillStyle = 'rgba(130,106,100,.95)';
     ctx.font = '400 26px ' + F_SANS;
-    ctx.fillText('함께한 날', W/2, 688);
+    ctx.fillText(dayLabel, W/2, 688);
     ctx.strokeStyle = 'rgba(74,58,61,.10)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(W/2-250, 742); ctx.lineTo(W/2+250, 742); ctx.stroke();
     ctx.fillStyle = 'rgba(164,140,133,.95)';
@@ -1325,7 +1326,7 @@ function makeCard(hide){
   }else{
     ctx.fillStyle = 'rgba(164,140,133,.95)';
     ctx.font = '400 25px ' + F_SANS;
-    ctx.fillText('함께한 날', W/2, 462);
+    ctx.fillText(dayLabel, W/2, 462);
     ctx.fillStyle = '#D4773F';
     ctx.font = '700 118px ' + F_SERIF;
     ctx.fillText('D+' + num(a.together || 0), W/2, 566);
