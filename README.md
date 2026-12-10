@@ -39,4 +39,4 @@ GitHub Pages (`main` / root). `index.html`을 고쳐 `main`에 푸시하면 1~2�
 
 ## 만든 사람
 
-단단콩 · [보리랑치즈 유튜브](https://www.youtube.com/@gwansimeopnyang) · [보리랑치즈 인스타](https://www.instagram.com/cheese_n_bori) · [단단콩의취향공방](https://marpple.shop/kr/dandankong_shop)
+단단콩 · [보리랑치즈 유튜브](https://www.youtube.com/@gwansimeopnyang) · [보리랑치즈 인스타](https://www.instagram.com/cheese_n_bori) · [LUNEMOA 루네모아](https://marpple.shop/kr/lunemoa)
